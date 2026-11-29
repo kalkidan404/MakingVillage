@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: makevillage-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: makevillage
+      POSTGRES_PASSWORD: makevillage_dev
+      POSTGRES_DB: makevillage
+    ports:
+      - "5433:5432"
+    volumes:
+      - makevillage_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U makevillage -d makevillage"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  makevillage_pgdata:

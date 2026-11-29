@@ -2,44 +2,41 @@
 
 **Tagline:** Good things happen together.
 **Core message:** Find your people. Make something happen.
-**Type:** Location-based activity discovery, participation and social experience platform (responsive web app, installable as a PWA).
+**Type:** Location-based activity discovery and participation platform (responsive web application).
+
+> **Scope Revision:** This document reflects the approved Version 1 scope. Messaging/chat, social-media feeds (Moments, likes, comments, followers, memories), and dedicated moderation/admin workflows are excluded from Version 1.
 
 ## 1. Problem and promise
-People often want to do something and lack company. MakeVillage turns that intention into a plan: post what you want to do, let nearby people ask to join, choose who comes, meet, then keep the memories.
+People often want to do something and lack company. MakeVillage turns that intention into a plan: post what you want to do, let nearby people ask to join, choose who comes, and meet up.
 
-**Product loop:** Discover → Participate → Create memories → Share → Inspire others → Discover again.
+**Product loop:** Discover → Request to join → Host approval → Meet up → Create your own activity.
 
 ## 2. What it is not
-Not a dating app, not a ticketing platform, not a general social network. Consequences that must be preserved:
-- No swiping, matching, "likes" on people, or browsing a directory of people.
+- Not a dating app, not a ticketing platform, not a social network, and not a messaging app.
 - No payments or tickets.
-- Moments posts are tied to activities. Follower counts are not a public status signal.
+- No direct messages, group chats, photo/video feeds, likes, comments, or follower counts.
+- Interaction between users happens through the activity discovery and request-to-join participation workflow.
 
 ## 3. Actors
 | Actor | Definition |
 |---|---|
-| Guest | Not signed in. Browses activities and public Moments. |
-| One-time user | Verified email and age, no password, temporary. Participates; no permanent presence. |
-| Member | Persistent account (called "persistent account user" in the brief). |
+| Guest | Not signed in. Browses public activities and approximate locations. |
+| Member | Persistent verified adult (18+) account. Can create, discover, and request to join activities. |
 | Host | Member who created an activity (a role per activity). |
-| Participant | User accepted into an activity (a role per activity). |
-| Creator | Member who publishes Moments. |
-| Viewer | Anyone browsing Moments without joining activities. |
-| Moderator / Admin | Staff with moderation permissions. |
+| Participant | Member accepted into an activity (a role per activity). |
 
-## 4. Scope of the first release
-**In:** activity discovery, creation and management; join requests; approximate/exact location privacy; accounts including one-time participation; in-app, Web Push and essential email notifications; activity group chat; blocking, reporting, moderation console; Moments (photos, short videos, vertical feed, likes, comments, follows, tags, collaborative memories); dark and light themes.
+## 4. Scope of Version 1
+**In:**
+- Authentication and user accounts (registration, login, logout, session management, email verification, password reset/change, profile editing, basic preferences).
+- Location-based activity discovery (browse, search, filter by category/date/time/distance, approximate public location, guest browsing).
+- Activity creation and management (3-step creation flow, edit, cancel, pause/resume joining, capacity management).
+- Request-to-join participation system (request, withdraw, host accept/reject with transactional capacity protection, leave, remove participant).
+- Exact meeting location privacy (stored separately, revealed only to host and accepted participants).
+- Essential in-app notifications (join requests, accept/reject decisions, activity updates/cancellations).
+- Light mode ("Warm porcelain") and Dark mode ("Warm espresso") matching the approved Figma designs.
 
-**Future (not to be built now):** native mobile apps; direct messages; payments; SMS/phone or ID verification; recurring activities; waitlists; co-hosts; ratings and attendance check-in; posts not linked to an activity; ranked recommendations; languages other than English; live video; music library or video editing.
-
-## 5. How to read this documentation
-| Label | Meaning |
-|---|---|
-| **[CONFIRMED]** | Stated in your product brief. |
-| **[REC]** | Architectural or design recommendation by the specification author. Build it unless you change it. |
-| **[D-nn]** | Needs your approval. A recommended default is written in; see `DECISIONS.md`. |
-| **[FUTURE]** | Outside initial scope. |
-
-Requirement IDs (`FR-…`, `NFR-…`) live in `PRODUCT_REQUIREMENTS.md`, rule IDs (`BR-…`) in `BUSINESS_RULES.md`, endpoint IDs (`EP-…`) in `API_SPECIFICATION.md`, task IDs (`MV-…`) in `TASKS.md`.
-
-**Precedence when documents disagree:** BUSINESS_RULES → AUTHENTICATION_AND_SECURITY → DATABASE_DESIGN → API_SPECIFICATION → other documents → TASKS. Report the conflict; do not silently pick.
+**Excluded / Future:**
+- Direct messaging, group chat, Socket.IO real-time messaging.
+- Moments, short-video feeds, photo/video social posts, likes, comments, follows, collaborative memories.
+- Content moderation dashboards, moderator roles, moderation queues.
+- Native mobile apps, payments, recurring activities, waitlists.

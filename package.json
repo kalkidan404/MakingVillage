@@ -1,0 +1,22 @@
+{
+  "name": "makevillage",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@makevillage/api\" \"npm run dev --workspace=@makevillage/web\"",
+    "build": "npm run build --workspace=@makevillage/shared && npm run build --workspace=@makevillage/api && npm run build --workspace=@makevillage/web",
+    "typecheck": "npm run typecheck --workspace=@makevillage/shared && npm run typecheck --workspace=@makevillage/api && npm run typecheck --workspace=@makevillage/web",
+    "test": "npm run test --workspace=@makevillage/shared && npm run test --workspace=@makevillage/api && npm run test --workspace=@makevillage/web",
+    "db:migrate": "npm run db:migrate --workspace=@makevillage/api",
+    "db:seed": "npm run db:seed --workspace=@makevillage/api",
+    "db:generate": "npm run db:generate --workspace=@makevillage/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

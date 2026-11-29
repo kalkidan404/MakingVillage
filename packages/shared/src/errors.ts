@@ -1,0 +1,33 @@
+export const ERROR_CODES = {
+  BAD_REQUEST: 'BAD_REQUEST',
+  UNAUTHENTICATED: 'UNAUTHENTICATED',
+  FORBIDDEN: 'FORBIDDEN',
+  CSRF: 'CSRF',
+  NOT_FOUND: 'NOT_FOUND',
+  CONFLICT: 'CONFLICT',
+  VALIDATION: 'VALIDATION',
+  UNDER_AGE: 'UNDER_AGE',
+  USERNAME_TAKEN: 'USERNAME_TAKEN',
+  EMAIL_TAKEN: 'EMAIL_TAKEN',
+  BAD_CREDENTIALS: 'BAD_CREDENTIALS',
+  EMAIL_UNVERIFIED: 'EMAIL_UNVERIFIED',
+  CODE_INVALID: 'CODE_INVALID',
+  CODE_EXPIRED: 'CODE_EXPIRED',
+  ACTIVITY_FULL: 'ACTIVITY_FULL',
+  JOIN_CLOSED: 'JOIN_CLOSED',
+  INVALID_STATE: 'INVALID_STATE',
+  LIMIT_REACHED: 'LIMIT_REACHED',
+  RATE_LIMITED: 'RATE_LIMITED',
+  INTERNAL: 'INTERNAL',
+} as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
+
+export interface ApiErrorPayload {
+  error: {
+    code: ErrorCode;
+    message: string;
+    fields?: Array<{ path: string; message: string }>;
+    requestId?: string;
+  };
+}

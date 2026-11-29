@@ -1,0 +1,302 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  DELETED
+}
+
+enum Gender {
+  WOMAN
+  MAN
+  NON_BINARY
+  SELF_DESCRIBED
+}
+
+enum GenderVisibility {
+  PRIVATE
+  ON_PROFILE
+}
+
+enum Theme {
+  SYSTEM
+  LIGHT
+  DARK
+}
+
+enum AuthCodePurpose {
+  VERIFY
+  RESET
+}
+
+enum PreferredGender {
+  EVERYONE
+  WOMEN
+  MEN
+}
+
+enum ActivityStatus {
+  PUBLISHED
+  COMPLETED
+  CANCELLED
+}
+
+enum ParticipationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+  LEFT
+  REMOVED
+  EXPIRED
+}
+
+enum NotificationType {
+  JOIN_REQUESTED
+  JOIN_ACCEPTED
+  JOIN_REJECTED
+  PARTICIPANT_WITHDRAWN
+  PARTICIPANT_LEFT
+  PARTICIPANT_REMOVED
+  ACTIVITY_UPDATED
+  ACTIVITY_CANCELLED
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String     @unique
+  passwordHash    String     @map("password_hash")
+  status          UserStatus @default(PENDING_VERIFICATION)
+  emailVerifiedAt DateTime?  @map("email_verified_at") @db.Timestamptz
+  dateOfBirth     DateTime   @map("date_of_birth") @db.Date
+  termsAcceptedAt DateTime   @map("terms_accepted_at") @db.Timestamptz
+  tokenVersion    Int        @default(1) @map("token_version")
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  profile               Profile?
+  settings              UserSettings?
+  sessions              Session[]
+  authCodes             AuthCode[]
+  categorySubscriptions CategorySubscription[]
+  hostedActivities      Activity[]             @relation("HostedActivities")
+  participations        Participation[]
+  notifications         Notification[]         @relation("UserNotifications")
+  actedNotifications    Notification[]         @relation("ActorNotifications")
+
+  @@map("users")
+}
+
+model Profile {
+  userId           String           @id @map("user_id") @db.Uuid
+  displayName      String           @map("display_name")
+  username         String           @unique
+  bio              String?
+  avatarUrl        String?          @map("avatar_url")
+  interests        String[]         @default([])
+  gender           Gender?
+  genderSelfText   String?          @map("gender_self_text")
+  genderVisibility GenderVisibility @default(PRIVATE) @map("gender_visibility")
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model UserSettings {
+  userId               String   @id @map("user_id") @db.Uuid
+  theme                Theme    @default(SYSTEM)
+  homeLabel            String?  @map("home_label")
+  homeLat              Float?   @map("home_lat")
+  homeLng              Float?   @map("home_lng")
+  radiusKm             Int      @default(10) @map("radius_km")
+  nearbyEnabled        Boolean  @default(false) @map("nearby_enabled")
+  nearbyAllCategories  Boolean  @default(true) @map("nearby_all_categories")
+  emailActivityUpdates Boolean  @default(true) @map("email_activity_updates")
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model CategorySubscription {
+  userId     String @map("user_id") @db.Uuid
+  categoryId String @map("category_id") @db.Uuid
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([userId, categoryId])
+  @@map("category_subscriptions")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  familyId         String    @map("family_id") @db.Uuid
+  refreshTokenHash String    @unique @map("refresh_token_hash")
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz
+  rotatedAt        DateTime? @map("rotated_at") @db.Timestamptz
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz
+  userAgent        String?   @map("user_agent")
+  lastUsedAt       DateTime  @default(now()) @map("last_used_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("sessions")
+}
+
+model AuthCode {
+  id         String          @id @default(uuid()) @db.Uuid
+  userId     String?         @map("user_id") @db.Uuid
+  emailHash  String          @map("email_hash")
+  purpose    AuthCodePurpose
+  codeHash   String          @map("code_hash")
+  attempts   Int             @default(0)
+  expiresAt  DateTime        @map("expires_at") @db.Timestamptz
+  consumedAt DateTime?       @map("consumed_at") @db.Timestamptz
+  createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([emailHash, purpose])
+  @@map("auth_codes")
+}
+
+model Category {
+  id        String @id @default(uuid()) @db.Uuid
+  slug      String @unique
+  name      String
+  iconKey   String @map("icon_key")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  activities    Activity[]
+  subscriptions CategorySubscription[]
+
+  @@map("categories")
+}
+
+model Activity {
+  id                String          @id @default(uuid()) @db.Uuid
+  hostId            String          @map("host_id") @db.Uuid
+  categoryId        String          @map("category_id") @db.Uuid
+  title             String
+  description       String
+  requirements      String?
+  startAt           DateTime        @map("start_at") @db.Timestamptz
+  endAt             DateTime        @map("end_at") @db.Timestamptz
+  timezone          String          @default("UTC")
+  areaLabel         String          @map("area_label")
+  publicLat         Float           @map("public_lat")
+  publicLng         Float           @map("public_lng")
+  publicPoint       Unsupported("geography(Point, 4326)")? @map("public_point")
+  existingCount     Int             @default(1) @map("existing_count")
+  spotsNeeded       Int             @map("spots_needed")
+  acceptedCount     Int             @default(0) @map("accepted_count")
+  hostGender        String?         @map("host_gender")
+  preferredGender   PreferredGender @default(EVERYONE) @map("preferred_gender")
+  joinPaused        Boolean         @default(false) @map("join_paused")
+  allowLateJoin     Boolean         @default(false) @map("allow_late_join")
+  coverUrl          String?         @map("cover_url")
+  status            ActivityStatus  @default(PUBLISHED)
+  cancelReason      String?         @map("cancel_reason")
+  cancelledAt       DateTime?       @map("cancelled_at") @db.Timestamptz
+  materialUpdatedAt DateTime?       @map("material_updated_at") @db.Timestamptz
+  version           Int             @default(1)
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  host            User                     @relation("HostedActivities", fields: [hostId], references: [id], onDelete: Cascade)
+  category        Category                 @relation(fields: [categoryId], references: [id])
+  privateLocation ActivityPrivateLocation?
+  participations  Participation[]
+  notifications   Notification[]
+
+  @@index([status, startAt])
+  @@index([hostId, startAt])
+  @@index([categoryId, startAt])
+  @@map("activities")
+}
+
+model ActivityPrivateLocation {
+  activityId   String  @id @map("activity_id") @db.Uuid
+  exactLat     Float   @map("exact_lat")
+  exactLng     Float   @map("exact_lng")
+  exactPoint   Unsupported("geography(Point, 4326)")? @map("exact_point")
+  address      String?
+  instructions String?
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@map("activity_private_locations")
+}
+
+model Participation {
+  id            String              @id @default(uuid()) @db.Uuid
+  activityId    String              @map("activity_id") @db.Uuid
+  userId        String              @map("user_id") @db.Uuid
+  status        ParticipationStatus @default(PENDING)
+  note          String?
+  requestCount  Int                 @default(1) @map("request_count")
+  decidedBy     String?             @map("decided_by") @db.Uuid
+  decidedAt     DateTime?           @map("decided_at") @db.Timestamptz
+  removalReason String?             @map("removal_reason")
+  createdAt     DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+
+  activity Activity             @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events   ParticipationEvent[]
+
+  @@unique([activityId, userId])
+  @@index([activityId, status])
+  @@index([userId, status])
+  @@map("participations")
+}
+
+model ParticipationEvent {
+  id              String               @id @default(uuid()) @db.Uuid
+  participationId String               @map("participation_id") @db.Uuid
+  fromStatus      ParticipationStatus? @map("from_status")
+  toStatus        ParticipationStatus  @map("to_status")
+  actorId         String?              @map("actor_id") @db.Uuid
+  createdAt       DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  participation Participation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@index([participationId])
+  @@map("participation_events")
+}
+
+model Notification {
+  id         String           @id @default(uuid()) @db.Uuid
+  userId     String           @map("user_id") @db.Uuid
+  type       NotificationType
+  actorId    String?          @map("actor_id") @db.Uuid
+  activityId String?          @map("activity_id") @db.Uuid
+  title      String
+  body       String
+  data       Json?
+  readAt     DateTime?        @map("read_at") @db.Timestamptz
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  user     User      @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
+  actor    User?     @relation("ActorNotifications", fields: [actorId], references: [id], onDelete: SetNull)
+  activity Activity? @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("notifications")
+}

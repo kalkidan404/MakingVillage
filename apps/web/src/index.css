@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--mv-bg);
+    color: var(--mv-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mv-bg);
+    color: var(--mv-ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mv-terra);
+    outline-offset: 2px;
+  }
+
+  input[type="range"],
+  input[type="checkbox"] {
+    accent-color: var(--mv-terra);
+  }
+}
+
+.mv-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mv-terra);
+}
+
+.mv-hero-arch {
+  border-radius: 180px 0 0 0;
+}
+
+@media (max-width: 768px) {
+  .mv-hero-arch {
+    border-radius: 100px 0 0 0;
+  }
+}
+
+.mv-profile-arch {
+  border-radius: 999px 999px 0 0;
+}
+
+.mv-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--mv-terra);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mv-terra) 25%, transparent);
+}
+
+.mv-live-dot-olive {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--mv-olive);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mv-olive) 25%, transparent);
+}
