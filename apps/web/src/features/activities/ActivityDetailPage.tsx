@@ -145,8 +145,11 @@ export function ActivityDetailPage() {
 
       {/* Hero Photo */}
       <div
-        className="w-full h-[260px] sm:h-[380px] md:h-[440px] overflow-hidden mb-10"
-        style={{ background: activity.coverUrl ? 'var(--mv-bg-2)' : gradient }}
+        className="w-full h-[260px] sm:h-[380px] md:h-[440px] rounded-2xl overflow-hidden mb-10 border"
+        style={{
+          background: activity.coverUrl ? 'var(--mv-bg-2)' : gradient,
+          borderColor: 'var(--mv-border)',
+        }}
       >
         {activity.coverUrl && (
           <img
@@ -296,7 +299,7 @@ export function ActivityDetailPage() {
               ))}
               {activity.participants.length === 0 && (
                 <p className="text-sm" style={{ color: 'var(--mv-body)' }}>
-                  Be one of the first to join {activity.host.displayName}.
+                  Be one of the first to join {activity.host.displayName.replace(/\.$/, '')}.
                 </p>
               )}
             </div>
@@ -305,7 +308,7 @@ export function ActivityDetailPage() {
 
         {/* Sticky Right Booking Card */}
         <aside
-          className="lg:col-span-5 lg:sticky lg:top-28 p-6 md:p-8 border"
+          className="lg:col-span-5 lg:sticky lg:top-28 p-6 md:p-8 border rounded-2xl"
           style={{
             backgroundColor: 'var(--mv-card)',
             borderColor: 'var(--mv-border)',
@@ -454,7 +457,7 @@ export function ActivityDetailPage() {
         open={joinModalOpen}
         onClose={() => setJoinModalOpen(false)}
         subtitle="ONE LAST THING"
-        title={`Say hello to ${activity.host.displayName}.`}
+        title={`Say hello to ${activity.host.displayName.replace(/\.$/, '')}.`}
       >
         <form
           onSubmit={(e) => {
@@ -486,7 +489,7 @@ export function ActivityDetailPage() {
               onChange={(e) => setConfirmAdult(e.target.checked)}
               className="mt-0.5"
             />
-            <span>I’m 18 or older and agree to the MakeVillage community guidelines.</span>
+            <span>I’m 18 or older and agree to the Kindred community guidelines.</span>
           </label>
 
           <button

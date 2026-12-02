@@ -171,7 +171,14 @@ export function ManageActivityPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Pending Requests */}
-        <section className="p-6 border" style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}>
+        <section
+          className="p-6 border rounded-2xl"
+          style={{
+            backgroundColor: 'var(--mv-card)',
+            borderColor: 'var(--mv-border)',
+            boxShadow: 'var(--mv-shadow-card)',
+          }}
+        >
           <h2 className="font-serif-display text-2xl font-medium mb-4">
             Pending requests ({pendingRequests.length})
           </h2>
@@ -235,7 +242,14 @@ export function ManageActivityPage() {
         </section>
 
         {/* Approved Participants */}
-        <section className="p-6 border" style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}>
+        <section
+          className="p-6 border rounded-2xl"
+          style={{
+            backgroundColor: 'var(--mv-card)',
+            borderColor: 'var(--mv-border)',
+            boxShadow: 'var(--mv-shadow-card)',
+          }}
+        >
           <h2 className="font-serif-display text-2xl font-medium mb-4">
             Approved participants ({participants.length})
           </h2>

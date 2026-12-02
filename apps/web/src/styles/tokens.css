@@ -1,42 +1,46 @@
 :root,
 [data-theme='light'] {
-  --mv-bg: #F8F5F0;
-  --mv-bg-2: #EFE8DF;
-  --mv-card: #FFFDF9;
-  --mv-rose: #E8D3CE;
-  --mv-terra: #B97868;
-  --mv-plum: #826B75;
-  --mv-olive: #92947A;
-  --mv-ink: #38302D;
-  --mv-body: #766E68;
-  --mv-border: #DED6CE;
-  --mv-danger: #B3261E;
-  --mv-glass: rgba(248, 245, 240, 0.9);
-  --mv-scrim: rgba(33, 29, 27, 0.65);
-  --mv-cta-bg: #38302D;
-  --mv-cta-fg: #F8F5F0;
-  --mv-shadow-card: 0 18px 50px rgba(56, 48, 45, 0.08);
-  --mv-shadow-search: 0 18px 55px rgba(56, 48, 45, 0.14);
+  /* Kindred Light Mode — Green and Cream Together */
+  --mv-bg: #F3EEDC;
+  --mv-bg-2: #E1E8D8;
+  --mv-green-band: #A8B995;
+  --mv-card: #F7F4E9;
+  --mv-rose: #A8B995;
+  --mv-terra: #526B43;
+  --mv-olive: #71865B;
+  --mv-mustard: #D9A441;
+  --mv-plum: #526B43;
+  --mv-ink: #304332;
+  --mv-body: #727D68;
+  --mv-border: #CBD5C2;
+  --mv-danger: #9E3B33;
+  --mv-scrim: rgba(48, 67, 50, 0.56);
+  --mv-cta-bg: #526B43;
+  --mv-cta-fg: #F7F4E9;
+  --mv-shadow-card: 0 10px 28px rgba(48, 67, 50, 0.08);
+  --mv-shadow-search: 0 14px 36px rgba(48, 67, 50, 0.12);
 }
 
 [data-theme='dark'] {
-  --mv-bg: #211D1B;
-  --mv-bg-2: #302824;
-  --mv-card: #302824;
-  --mv-rose: #3A302C;
-  --mv-terra: #C18E86;
-  --mv-plum: #A78D9A;
-  --mv-olive: #A4A58A;
-  --mv-ink: #F5EEE6;
-  --mv-body: #CFC2B6;
-  --mv-border: #493D38;
-  --mv-danger: #FF8A8A;
-  --mv-glass: rgba(39, 33, 30, 0.88);
-  --mv-scrim: rgba(0, 0, 0, 0.72);
-  --mv-cta-bg: #C18E86;
-  --mv-cta-fg: #211D1B;
-  --mv-shadow-card: 0 18px 50px rgba(0, 0, 0, 0.35);
-  --mv-shadow-search: 0 18px 55px rgba(0, 0, 0, 0.45);
+  /* Kindred Dark Mode — Deep Forest Green */
+  --mv-bg: #1D3025;
+  --mv-bg-2: #263B2D;
+  --mv-green-band: #263B2D;
+  --mv-card: #304735;
+  --mv-rose: #263B2D;
+  --mv-terra: #71865B;
+  --mv-olive: #92976B;
+  --mv-mustard: #E3B653;
+  --mv-plum: #71865B;
+  --mv-ink: #F1E2D0;
+  --mv-body: #B9BBA0;
+  --mv-border: #405541;
+  --mv-danger: #E88374;
+  --mv-scrim: rgba(16, 26, 20, 0.76);
+  --mv-cta-bg: #92976B;
+  --mv-cta-fg: #1D3025;
+  --mv-shadow-card: 0 12px 32px rgba(10, 18, 13, 0.38);
+  --mv-shadow-search: 0 16px 40px rgba(10, 18, 13, 0.45);
 }
 
 :root {

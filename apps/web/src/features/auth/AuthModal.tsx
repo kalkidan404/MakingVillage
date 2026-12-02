@@ -138,7 +138,7 @@ export function AuthModal() {
     <Modal
       open={authModalOpen}
       onClose={closeAuthModal}
-      subtitle="MAKEVILLAGE"
+      subtitle="KINDRED"
       title={
         step === 'login'
           ? 'Welcome back.'
@@ -232,7 +232,7 @@ export function AuthModal() {
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
           <p className="text-center text-xs pt-2" style={{ color: 'var(--mv-body)' }}>
-            New to MakeVillage?{' '}
+            New to Kindred?{' '}
             <button
               type="button"
               onClick={() => setStep('register')}
@@ -330,7 +330,7 @@ export function AuthModal() {
               onChange={(e) => setAcceptTerms(e.target.checked)}
               className="mt-0.5"
             />
-            <span>I confirm I am 18 or older and agree to MakeVillage community guidelines.</span>
+            <span>I confirm I am 18 or older and agree to Kindred community guidelines.</span>
           </label>
           <button
             type="submit"

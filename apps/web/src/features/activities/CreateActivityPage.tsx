@@ -152,7 +152,7 @@ export function CreateActivityPage() {
       <div className="max-w-xl mx-auto px-4 py-24 text-center">
         <div
           className="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center"
-          style={{ backgroundColor: 'var(--mv-olive)', color: '#FFFDF9' }}
+          style={{ backgroundColor: 'var(--mv-olive)', color: 'var(--mv-cta-fg)' }}
         >
           <Check className="w-7 h-7" />
         </div>
@@ -187,20 +187,22 @@ export function CreateActivityPage() {
 
   return (
     <div className="min-h-[calc(100vh-82px)] grid grid-cols-1 lg:grid-cols-12 pb-24 md:pb-0">
-      {/* Left Rose Panel */}
+      {/* Left Leafy Green Panel */}
       <aside
-        className="lg:col-span-5 p-8 sm:p-12 lg:p-16 flex flex-col justify-between"
-        style={{ backgroundColor: 'var(--mv-rose)' }}
+        className="lg:col-span-5 p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-r"
+        style={{ backgroundColor: 'var(--mv-green-band)', borderColor: 'var(--mv-border)' }}
       >
         <div>
-          <p className="mv-eyebrow mb-4">{isEdit ? 'EDIT ACTIVITY' : 'CREATE AN ACTIVITY'}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.13em] mb-4" style={{ color: 'var(--mv-ink)' }}>
+            {isEdit ? 'EDIT ACTIVITY' : 'CREATE AN ACTIVITY'}
+          </p>
           <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[0.95] mb-6">
             Start with something you’d{' '}
             <em className="italic font-medium" style={{ color: 'var(--mv-terra)' }}>
               love to do.
             </em>
           </h1>
-          <p className="text-sm leading-relaxed max-w-sm" style={{ color: 'var(--mv-body)' }}>
+          <p className="text-sm leading-relaxed max-w-sm" style={{ color: 'var(--mv-ink)' }}>
             You don’t need a perfect plan. Just enough to help the right people say, “I’m in.”
           </p>
         </div>
@@ -608,7 +610,7 @@ export function CreateActivityPage() {
             </label>
 
             {/* Live Summary Preview Card */}
-            <div className="p-5 border" style={{ backgroundColor: 'var(--mv-rose)', borderColor: 'var(--mv-border)' }}>
+            <div className="p-5 border rounded-xl" style={{ backgroundColor: 'var(--mv-bg-2)', borderColor: 'var(--mv-border)' }}>
               <p className="mv-eyebrow mb-1">PREVIEW · {selectedCategoryName.toUpperCase()}</p>
               <h3 className="font-serif-display text-2xl font-semibold mb-1">{title}</h3>
               <p className="text-xs" style={{ color: 'var(--mv-body)' }}>

@@ -105,8 +105,12 @@ export function DiscoverPage() {
 
       {/* Search & Location Bar */}
       <div
-        className="flex flex-col sm:flex-row items-stretch sm:items-center border mb-5"
-        style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+        className="flex flex-col sm:flex-row items-stretch sm:items-center border rounded-xl overflow-hidden mb-5"
+        style={{
+          backgroundColor: 'var(--mv-card)',
+          borderColor: 'var(--mv-border)',
+          boxShadow: 'var(--mv-shadow-card)',
+        }}
       >
         <div className="flex-1 flex items-center gap-3 px-4 py-3 border-b sm:border-b-0 sm:border-r" style={{ borderColor: 'var(--mv-border)' }}>
           <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--mv-body)' }} />
@@ -150,9 +154,9 @@ export function DiscoverPage() {
               }}
               className="px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
               style={{
-                backgroundColor: active ? 'var(--mv-ink)' : 'transparent',
-                color: active ? 'var(--mv-bg)' : 'var(--mv-ink)',
-                borderColor: active ? 'var(--mv-ink)' : 'var(--mv-border)',
+                backgroundColor: active ? 'var(--mv-cta-bg)' : 'var(--mv-bg-2)',
+                color: active ? 'var(--mv-cta-fg)' : 'var(--mv-ink)',
+                borderColor: active ? 'var(--mv-cta-bg)' : 'var(--mv-border)',
               }}
             >
               {pill.label}
@@ -169,9 +173,9 @@ export function DiscoverPage() {
               onClick={() => setCategory(active ? '' : cat.slug)}
               className="px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
               style={{
-                backgroundColor: active ? 'var(--mv-terra)' : 'transparent',
-                color: active ? '#FFFDF9' : 'var(--mv-ink)',
-                borderColor: active ? 'var(--mv-terra)' : 'var(--mv-border)',
+                backgroundColor: active ? 'var(--mv-cta-bg)' : 'var(--mv-bg-2)',
+                color: active ? 'var(--mv-cta-fg)' : 'var(--mv-ink)',
+                borderColor: active ? 'var(--mv-cta-bg)' : 'var(--mv-border)',
               }}
             >
               {cat.name}
@@ -193,15 +197,17 @@ export function DiscoverPage() {
       {/* Happening Soon Spontaneous Strip */}
       {spontaneous.length > 0 && datePreset === 'any' && !q && !category && (
         <div
-          className="p-6 md:p-8 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-          style={{ backgroundColor: 'var(--mv-rose)' }}
+          className="p-6 md:p-8 mb-12 rounded-2xl border grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          style={{ backgroundColor: 'var(--mv-green-band)', borderColor: 'var(--mv-border)' }}
         >
           <div className="lg:col-span-4">
-            <p className="mv-eyebrow mb-1">HAPPENING SOON</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.13em] mb-1" style={{ color: 'var(--mv-ink)' }}>
+              HAPPENING SOON
+            </p>
             <h2 className="font-serif-display text-2xl md:text-3xl font-medium">
               Feeling spontaneous?
             </h2>
-            <p className="text-xs mt-1" style={{ color: 'var(--mv-body)' }}>
+            <p className="text-xs mt-1" style={{ color: 'var(--mv-ink)' }}>
               Plans starting in the next three hours.
             </p>
           </div>
@@ -210,7 +216,7 @@ export function DiscoverPage() {
               <Link
                 key={act.id}
                 to={`/activities/${act.id}`}
-                className="p-4 flex items-center justify-between gap-4 border transition-opacity hover:opacity-90"
+                className="p-4 rounded-xl flex items-center justify-between gap-4 border transition-opacity hover:opacity-90"
                 style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
               >
                 <div className="flex items-center gap-3.5 min-w-0">

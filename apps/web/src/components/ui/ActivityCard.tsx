@@ -24,13 +24,17 @@ export function ActivityCard({ activity, tall = false }: ActivityCardProps) {
   return (
     <Link
       to={`/activities/${activity.id}`}
-      className="group block transition-transform duration-200 hover:-translate-y-1"
+      className="group block rounded-2xl border p-3.5 transition-all duration-200 hover:-translate-y-1"
+      style={{
+        backgroundColor: 'var(--mv-card)',
+        borderColor: 'var(--mv-border)',
+        boxShadow: 'var(--mv-shadow-card)',
+      }}
     >
       <div
-        className={`relative overflow-hidden mb-3.5 ${tall ? 'h-[340px] md:h-[440px]' : 'h-[240px] md:h-[260px]'}`}
+        className={`relative overflow-hidden rounded-xl mb-3.5 ${tall ? 'h-[320px] md:h-[420px]' : 'h-[220px] md:h-[240px]'}`}
         style={{
           background: activity.coverUrl ? 'var(--mv-bg-2)' : gradient,
-          borderRadius: '2px',
         }}
       >
         {activity.coverUrl ? (
@@ -50,9 +54,10 @@ export function ActivityCard({ activity, tall = false }: ActivityCardProps) {
         )}
 
         <span
-          className="absolute top-3.5 left-3.5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] rounded-sm backdrop-blur-sm"
+          className="absolute top-3 left-3 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] rounded-full border"
           style={{
-            backgroundColor: 'var(--mv-glass)',
+            backgroundColor: 'var(--mv-card)',
+            borderColor: 'var(--mv-border)',
             color: 'var(--mv-ink)',
           }}
         >

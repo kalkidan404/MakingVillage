@@ -47,7 +47,7 @@ authRouter.post('/register', authWriteLimiter, validateBody(registerSchema), asy
   }
 });
 
-authRouter.post('/verify', validateBody(verifyEmailSchema), async (req, res, next) => {
+authRouter.post('/verify', authWriteLimiter, validateBody(verifyEmailSchema), async (req, res, next) => {
   try {
     const { user, tokens } = await verifyEmailCode(req.body, req.headers['user-agent']);
     setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
@@ -57,7 +57,7 @@ authRouter.post('/verify', validateBody(verifyEmailSchema), async (req, res, nex
   }
 });
 
-authRouter.post('/resend-code', validateBody(resendCodeSchema), async (req, res, next) => {
+authRouter.post('/resend-code', authWriteLimiter, validateBody(resendCodeSchema), async (req, res, next) => {
   try {
     const result = await resendVerificationCode(req.body.email);
     res.status(202).json(result);
@@ -101,7 +101,7 @@ authRouter.post('/logout', optionalAuth, async (req, res, next) => {
   }
 });
 
-authRouter.post('/password/forgot', validateBody(forgotPasswordSchema), async (req, res, next) => {
+authRouter.post('/password/forgot', authWriteLimiter, validateBody(forgotPasswordSchema), async (req, res, next) => {
   try {
     const result = await requestPasswordReset(req.body.email);
     res.status(202).json(result);
@@ -110,7 +110,7 @@ authRouter.post('/password/forgot', validateBody(forgotPasswordSchema), async (r
   }
 });
 
-authRouter.post('/password/reset', validateBody(resetPasswordSchema), async (req, res, next) => {
+authRouter.post('/password/reset', authWriteLimiter, validateBody(resetPasswordSchema), async (req, res, next) => {
   try {
     const result = await resetPasswordWithCode(req.body);
     clearAuthCookies(res);
@@ -122,6 +122,7 @@ authRouter.post('/password/reset', validateBody(resetPasswordSchema), async (req
 
 authRouter.post(
   '/password/change',
+  authWriteLimiter,
   requireAuth,
   validateBody(changePasswordSchema),
   async (req, res, next) => {

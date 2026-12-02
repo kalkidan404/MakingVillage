@@ -15,7 +15,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 - **Tests:** Smoke unit test in `packages/shared`.
 
 ### MV-OPS-002: Local database and Prisma 7 baseline
-- **Status:** BLOCKED
+- **Status:** COMPLETED
 - **Description:** Docker Compose with PostgreSQL+PostGIS (`postgis/postgis`); Prisma `^7` schema and migrations; seed script with categories and realistic demo activities.
 - **Dependencies:** MV-OPS-001
 - **Files/modules:** `docker-compose.yml`, `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations`, `apps/api/prisma/seed.ts`
@@ -51,7 +51,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 ## Milestone 2: Authentication and user profiles
 
 ### MV-AUTH-001: Authentication backend (Register, Verify, Login, Logout, Refresh, Password Reset/Change)
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** Argon2id/bcrypt password hashing, 18+ DOB validation, JWT access cookie (`mv_at`) + rotating refresh token (`mv_rt`) + CSRF protection, email verification code (logged/surfaced cleanly in dev mode), password reset & change.
 - **Dependencies:** MV-OPS-002, MV-OPS-003
 - **Files/modules:** `apps/api/src/modules/auth/`, `packages/shared/src/schemas/auth.ts`
@@ -59,7 +59,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 - **Tests:** Integration tests for register, verify, login, logout, refresh rotation, and 18+ boundary.
 
 ### MV-PROF-001: Profile and user preferences backend & UI
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** `GET /me`, `PATCH /me/profile`, `GET /me/settings`, `PATCH /me/settings`, `PUT /me/settings/home-area`, `GET /users/:username`. Frontend Auth modal/page and Profile & Settings page matching Figma.
 - **Dependencies:** MV-AUTH-001, MV-UI-002
 - **Files/modules:** `apps/api/src/modules/profile/`, `apps/web/src/features/auth/`, `apps/web/src/features/profile/`
@@ -69,7 +69,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 ## Milestone 3: Activities, location privacy, and discovery
 
 ### MV-ACT-001: Activity creation, editing, cancellation, and location privacy backend
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** `POST /activities`, `PATCH /activities/:id`, `POST /activities/:id/cancel`, `GET /activities/:id`, `GET /activities/:id/manage`, `GET /activities/:id/private-location`. Grid-snapped `public_point` (`0.01°`) and separate `activity_private_locations` table.
 - **Dependencies:** MV-AUTH-001
 - **Files/modules:** `apps/api/src/modules/activities/`, `packages/shared/src/schemas/activity.ts`
@@ -77,7 +77,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 - **Tests:** Integration tests for CRUD, material-change detection, cancellation, and exact-location leak prevention.
 
 ### MV-DISC-001: Location-based activity discovery and search
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** `GET /activities` with PostGIS `ST_DWithin` radius filter, keyword search, category filter, date/time-of-day filter, `hasSpots` filter, sort (`soonest`, `nearest`, `newest`), and cursor/page pagination. `GET /categories`.
 - **Dependencies:** MV-ACT-001
 - **Files/modules:** `apps/api/src/modules/discovery/`, `apps/web/src/features/home/`, `apps/web/src/features/discover/`
@@ -95,7 +95,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 ## Milestone 4: Request-to-join participation system
 
 ### MV-JOIN-001: Transactional participation backend
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** `POST /activities/:id/join-requests`, `POST /participations/:id/withdraw`, `GET /activities/:id/join-requests`, `POST /participations/:id/accept`, `POST /participations/:id/reject`, `POST /participations/:id/remove`, `POST /participations/:id/leave`, `GET /me/activities`, `GET /activities/:id/participants`. Row-locked transactions (`SELECT ... FOR UPDATE`) preventing overbooking and duplicates.
 - **Dependencies:** MV-ACT-001
 - **Files/modules:** `apps/api/src/modules/participation/`, `packages/shared/src/schemas/participation.ts`
@@ -113,7 +113,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 ## Milestone 5: Notifications
 
 ### MV-NOTIF-001: Essential in-app notifications backend & UI
-- **Status:** IN_PROGRESS
+- **Status:** COMPLETED
 - **Description:** `GET /notifications`, `POST /notifications/read` (single or all). Notifications generated transactionally for join requests, accept/reject decisions, withdrawals/leaves/removals, material activity updates, and cancellations. Notification drawer/modal in header with unread badge.
 - **Dependencies:** MV-JOIN-001, MV-UI-002
 - **Files/modules:** `apps/api/src/modules/notifications/`, `apps/web/src/features/notifications/`
@@ -123,7 +123,7 @@ Checklist for MakeVillage Version 1. Status values: `NOT_STARTED`, `IN_PROGRESS`
 ## Milestone 6: Integration, end-to-end testing & deployment prep
 
 ### MV-TEST-001: End-to-end verification and deployment configuration
-- **Status:** BLOCKED
+- **Status:** COMPLETED
 - **Description:** Full E2E verification of all user flows (guest browse, register/login, create activity, request to join, host accept/reject, exact location reveal, notifications, light & dark modes, responsive layouts), plus production build & deployment config (`docker-compose.yml`, `.env.example`, `README.md`).
 - **Dependencies:** MV-JOIN-002, MV-NOTIF-001
 - **Files/modules:** `apps/api/test/`, `apps/web/`, `README.md`, `docker-compose.yml`

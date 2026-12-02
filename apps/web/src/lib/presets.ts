@@ -13,14 +13,14 @@ export const AREA_PRESETS: AreaPreset[] = [
 ];
 
 export const CATEGORY_GRADIENTS: Record<string, string> = {
-  outdoors: 'linear-gradient(135deg, #92947A 0%, #38302D 100%)',
-  'food-drink': 'linear-gradient(135deg, #B97868 0%, #826B75 100%)',
-  'coffee-chats': 'linear-gradient(135deg, #C18E86 0%, #493D38 100%)',
-  creative: 'linear-gradient(135deg, #E8D3CE 0%, #826B75 100%)',
-  sport: 'linear-gradient(135deg, #92947A 0%, #B97868 100%)',
-  'music-culture': 'linear-gradient(135deg, #826B75 0%, #211D1B 100%)',
-  'study-work': 'linear-gradient(135deg, #766E68 0%, #302824 100%)',
-  gaming: 'linear-gradient(135deg, #3A302C 0%, #A78D9A 100%)',
+  outdoors: 'linear-gradient(135deg, #526B43 0%, #304332 100%)',
+  'food-drink': 'linear-gradient(135deg, #71865B 0%, #304332 100%)',
+  'coffee-chats': 'linear-gradient(135deg, #A8B995 0%, #526B43 100%)',
+  creative: 'linear-gradient(135deg, #92976B 0%, #304735 100%)',
+  sport: 'linear-gradient(135deg, #71865B 0%, #263B2D 100%)',
+  'music-culture': 'linear-gradient(135deg, #526B43 0%, #1D3025 100%)',
+  'study-work': 'linear-gradient(135deg, #727D68 0%, #304332 100%)',
+  gaming: 'linear-gradient(135deg, #405541 0%, #71865B 100%)',
 };
 
 export function formatActivityDate(iso: string) {

@@ -7,6 +7,15 @@ export const sortByEnum = z.enum(['soonest', 'nearest', 'newest']);
 
 const coordinatePattern = /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/;
 
+const areaLabelSchema = z
+  .string()
+  .trim()
+  .min(3, 'Public area label must be 3–80 characters')
+  .max(80)
+  .refine((val) => !coordinatePattern.test(val), {
+    message: 'Public area label must be a neighbourhood name, not raw coordinates',
+  });
+
 export const createActivitySchema = z.object({
   title: z.string().trim().min(5, 'Title must be 5–80 characters').max(80),
   description: z.string().trim().min(10, 'Description must be 10–2000 characters').max(2000),
@@ -15,14 +24,7 @@ export const createActivitySchema = z.object({
   startAt: z.string().datetime({ message: 'Valid ISO start date/time required' }),
   endAt: z.string().datetime({ message: 'Valid ISO end date/time required' }).optional(),
   timezone: z.string().trim().min(1).max(64).default('UTC'),
-  areaLabel: z
-    .string()
-    .trim()
-    .min(3, 'Public area label must be 3–80 characters')
-    .max(80)
-    .refine((val) => !coordinatePattern.test(val), {
-      message: 'Public area label must be a neighbourhood name, not raw coordinates',
-    }),
+  areaLabel: areaLabelSchema,
   exactLat: z.number().min(-90).max(90),
   exactLng: z.number().min(-180).max(180),
   exactAddress: z.string().trim().max(200).nullable().optional(),
@@ -43,7 +45,7 @@ export const updateActivitySchema = z.object({
   startAt: z.string().datetime().optional(),
   endAt: z.string().datetime().optional(),
   timezone: z.string().trim().min(1).max(64).optional(),
-  areaLabel: z.string().trim().min(3).max(80).optional(),
+  areaLabel: areaLabelSchema.optional(),
   exactLat: z.number().min(-90).max(90).optional(),
   exactLng: z.number().min(-180).max(180).optional(),
   exactAddress: z.string().trim().max(200).nullable().optional(),

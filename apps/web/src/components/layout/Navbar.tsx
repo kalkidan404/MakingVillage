@@ -27,9 +27,9 @@ export function Navbar() {
   return (
     <>
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-md"
+        className="sticky top-0 z-40 border-b"
         style={{
-          backgroundColor: 'var(--mv-glass)',
+          backgroundColor: 'var(--mv-bg-2)',
           borderColor: 'var(--mv-border)',
         }}
       >
@@ -37,10 +37,10 @@ export function Navbar() {
           {/* Brand Wordmark */}
           <Link
             to="/"
-            className="font-sans text-sm md:text-base font-bold tracking-[0.2em] uppercase flex items-center gap-2 shrink-0"
+            className="font-serif-display text-xl md:text-2xl font-semibold tracking-tight flex items-center gap-2 shrink-0"
             style={{ color: 'var(--mv-ink)' }}
           >
-            MAKEVILLAGE
+            Kindred
           </Link>
 
           {/* Center Nav (Desktop) */}
@@ -85,7 +85,7 @@ export function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label={resolved === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-              title={resolved === 'light' ? 'Warm espresso (Dark)' : 'Warm porcelain (Light)'}
+              title={resolved === 'light' ? 'Forest Dark Mode' : 'Green & Cream Light Mode'}
               className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer"
               style={{
                 borderColor: 'var(--mv-border)',
@@ -112,7 +112,7 @@ export function Navbar() {
                 {user.unreadNotifications > 0 && (
                   <span
                     className="absolute top-2 right-2 w-2 h-2 rounded-full"
-                    style={{ backgroundColor: 'var(--mv-terra)' }}
+                    style={{ backgroundColor: 'var(--mv-mustard)' }}
                   />
                 )}
               </button>
@@ -175,9 +175,9 @@ export function Navbar() {
       {/* Mobile Fixed Bottom Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[68px] border-t backdrop-blur-md px-3 flex items-center justify-around"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[68px] border-t px-3 flex items-center justify-around"
         style={{
-          backgroundColor: 'var(--mv-glass)',
+          backgroundColor: 'var(--mv-bg-2)',
           borderColor: 'var(--mv-border)',
         }}
       >
@@ -205,8 +205,8 @@ export function Navbar() {
           aria-label="Create activity"
           className="-mt-6 w-14 h-14 rounded-full flex items-center justify-center shadow-lg cursor-pointer"
           style={{
-            backgroundColor: 'var(--mv-terra)',
-            color: '#FFFDF9',
+            backgroundColor: 'var(--mv-cta-bg)',
+            color: 'var(--mv-cta-fg)',
           }}
         >
           <Plus className="w-6 h-6" />

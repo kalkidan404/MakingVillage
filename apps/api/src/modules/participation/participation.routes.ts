@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { joinRequestSchema, removeParticipantSchema } from '@makevillage/shared';
 import { AppError } from '../../http/errors.js';
-import { validateBody } from '../../http/middleware.js';
+import { validateBody, validateUuidParam } from '../../http/middleware.js';
 import { prisma } from '../../platform/db.js';
 import { requireAuth, requireVerified } from '../auth/auth.middleware.js';
 import { deriveActivityState } from '../activities/activities.service.js';
@@ -15,6 +15,8 @@ import {
 } from './participation.service.js';
 
 export const participationRouter = Router();
+
+participationRouter.param('id', (req, res, next) => validateUuidParam('id')(req, res, next));
 
 participationRouter.post(
   '/activities/:id/join-requests',

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { ZodError, type ZodTypeAny } from 'zod';
+import { ZodError, z, type ZodTypeAny } from 'zod';
 import { ERROR_CODES } from '@makevillage/shared';
 import { AppError } from './errors.js';
 import { logger } from '../platform/logger.js';
@@ -64,6 +64,19 @@ export function validateQuery<T extends ZodTypeAny>(schema: T) {
       }
       next(err);
     }
+  };
+}
+
+const uuidParamSchema = z.string().uuid();
+
+export function validateUuidParam(paramName = 'id') {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    const val = req.params[paramName];
+    if (!uuidParamSchema.safeParse(val).success) {
+      next(AppError.badRequest(`Invalid ${paramName} format`));
+      return;
+    }
+    next();
   };
 }
 

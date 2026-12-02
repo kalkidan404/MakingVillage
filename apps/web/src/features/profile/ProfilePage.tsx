@@ -157,8 +157,12 @@ export function ProfilePage() {
               e.preventDefault();
               updateProfileMutation.mutate();
             }}
-            className="p-6 md:p-8 border space-y-5"
-            style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+            className="p-6 md:p-8 border rounded-2xl space-y-5"
+            style={{
+              backgroundColor: 'var(--mv-card)',
+              borderColor: 'var(--mv-border)',
+              boxShadow: 'var(--mv-shadow-card)',
+            }}
           >
             <h2 className="font-serif-display text-2xl font-medium">Edit profile</h2>
             <div>
@@ -213,8 +217,12 @@ export function ProfilePage() {
 
           {/* Quick Settings */}
           <div
-            className="p-6 md:p-8 border space-y-6"
-            style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+            className="p-6 md:p-8 border rounded-2xl space-y-6"
+            style={{
+              backgroundColor: 'var(--mv-card)',
+              borderColor: 'var(--mv-border)',
+              boxShadow: 'var(--mv-shadow-card)',
+            }}
           >
             <h2 className="font-serif-display text-2xl font-medium">Quick settings</h2>
 
@@ -224,8 +232,8 @@ export function ProfilePage() {
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {[
-                  { id: 'light' as const, label: 'Warm porcelain (Light)', icon: Sun },
-                  { id: 'dark' as const, label: 'Warm espresso (Dark)', icon: Moon },
+                  { id: 'light' as const, label: 'Green & Cream (Light)', icon: Sun },
+                  { id: 'dark' as const, label: 'Forest Green (Dark)', icon: Moon },
                 ].map((t) => {
                   const Icon = t.icon;
                   const active = choice === t.id;
@@ -308,8 +316,12 @@ export function ProfilePage() {
               e.preventDefault();
               changePasswordMutation.mutate();
             }}
-            className="p-6 md:p-8 border space-y-4"
-            style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+            className="p-6 md:p-8 border rounded-2xl space-y-4"
+            style={{
+              backgroundColor: 'var(--mv-card)',
+              borderColor: 'var(--mv-border)',
+              boxShadow: 'var(--mv-shadow-card)',
+            }}
           >
             <h2 className="font-serif-display text-2xl font-medium">Security</h2>
             <div>

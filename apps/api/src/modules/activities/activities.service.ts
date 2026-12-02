@@ -197,12 +197,15 @@ export async function getActivityDetail(activityId: string, viewerId?: string) {
       bio: activity.host.profile?.bio ?? null,
       hostedCount: activity.host._count.hostedActivities,
     },
-    participants: activity.participations.map((p) => ({
-      id: p.user.id,
-      displayName: p.user.profile?.displayName ?? 'Member',
-      username: p.user.profile?.username ?? 'member',
-      avatarUrl: p.user.profile?.avatarUrl ?? null,
-    })),
+    participants:
+      isHost || isAccepted
+        ? activity.participations.map((p) => ({
+            id: p.user.id,
+            displayName: p.user.profile?.displayName ?? 'Member',
+            username: p.user.profile?.username ?? 'member',
+            avatarUrl: p.user.profile?.avatarUrl ?? null,
+          }))
+        : [],
     viewer: {
       isHost,
       isAccepted,

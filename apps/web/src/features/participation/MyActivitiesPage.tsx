@@ -136,8 +136,8 @@ export function MyActivitiesPage() {
                 <span
                   className="px-2 py-0.5 rounded-full text-[10px] font-bold"
                   style={{
-                    backgroundColor: active ? 'var(--mv-terra)' : 'var(--mv-bg-2)',
-                    color: active ? '#FFFDF9' : 'var(--mv-body)',
+                    backgroundColor: active ? 'var(--mv-cta-bg)' : 'var(--mv-bg-2)',
+                    color: active ? 'var(--mv-cta-fg)' : 'var(--mv-body)',
                   }}
                 >
                   {t.count}
@@ -169,8 +169,12 @@ export function MyActivitiesPage() {
                 return (
                   <div
                     key={p.participationId}
-                    className="p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+                    className="p-5 border rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    style={{
+                      backgroundColor: 'var(--mv-card)',
+                      borderColor: 'var(--mv-border)',
+                      boxShadow: 'var(--mv-shadow-card)',
+                    }}
                   >
                     <div className="flex items-center gap-5">
                       <div className="text-center pr-5 border-r shrink-0" style={{ borderColor: 'var(--mv-border)' }}>
@@ -321,8 +325,12 @@ export function MyActivitiesPage() {
                 return (
                   <div
                     key={p.participationId}
-                    className="p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    style={{ backgroundColor: 'var(--mv-card)', borderColor: 'var(--mv-border)' }}
+                    className="p-5 border rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    style={{
+                      backgroundColor: 'var(--mv-card)',
+                      borderColor: 'var(--mv-border)',
+                      boxShadow: 'var(--mv-shadow-card)',
+                    }}
                   >
                     <div className="flex items-center gap-5">
                       <div className="text-center pr-5 border-r shrink-0" style={{ borderColor: 'var(--mv-border)' }}>

@@ -41,25 +41,25 @@
 }
 
 .mv-hero-arch {
-  border-radius: 180px 0 0 0;
+  border-radius: 160px 16px 16px 16px;
 }
 
 @media (max-width: 768px) {
   .mv-hero-arch {
-    border-radius: 100px 0 0 0;
+    border-radius: 96px 16px 16px 16px;
   }
 }
 
 .mv-profile-arch {
-  border-radius: 999px 999px 0 0;
+  border-radius: 999px 999px 16px 16px;
 }
 
 .mv-live-dot {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background-color: var(--mv-terra);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mv-terra) 25%, transparent);
+  background-color: var(--mv-mustard);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mv-mustard) 28%, transparent);
 }
 
 .mv-live-dot-olive {

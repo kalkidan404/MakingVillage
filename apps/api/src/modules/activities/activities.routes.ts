@@ -4,7 +4,7 @@ import {
   createActivitySchema,
   updateActivitySchema,
 } from '@makevillage/shared';
-import { validateBody } from '../../http/middleware.js';
+import { validateBody, validateUuidParam } from '../../http/middleware.js';
 import { optionalAuth, requireAuth, requireVerified } from '../auth/auth.middleware.js';
 import {
   cancelActivity,
@@ -15,6 +15,8 @@ import {
 } from './activities.service.js';
 
 export const activitiesRouter = Router();
+
+activitiesRouter.param('id', (req, res, next) => validateUuidParam('id')(req, res, next));
 
 activitiesRouter.post(
   '/',
