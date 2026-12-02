@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "cd ../.. && npm ci --include=dev",
+  "buildCommand": "cd ../.. && npm run build --workspace=@makevillage/shared && npm run build --workspace=@makevillage/web",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
