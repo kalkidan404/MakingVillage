@@ -7,7 +7,7 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@makevillage/api\" \"npm run dev --workspace=@makevillage/web\"",
+    "dev": "npm run build --workspace=@makevillage/shared && concurrently -n shared,api,web -c yellow,cyan,magenta \"npm run dev --workspace=@makevillage/shared\" \"npm run dev --workspace=@makevillage/api\" \"npm run dev --workspace=@makevillage/web\"",
     "build": "npm run build --workspace=@makevillage/shared && npm run build --workspace=@makevillage/api && npm run build --workspace=@makevillage/web",
     "typecheck": "npm run typecheck --workspace=@makevillage/shared && npm run typecheck --workspace=@makevillage/api && npm run typecheck --workspace=@makevillage/web",
     "test": "npm run test --workspace=@makevillage/shared && npm run test --workspace=@makevillage/api && npm run test --workspace=@makevillage/web",
